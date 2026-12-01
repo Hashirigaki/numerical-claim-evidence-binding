@@ -1,10 +1,12 @@
 # Numerical Claim Evidence Binding
 
-**When Can Numerical Claims Be Linked to Primary Statistical Evidence?**  
-Hashirigaki · Independent Researcher  
-Apart AI × Epistemics Research Sprint 2026 · Track 2 — Trust Infrastructure
+Two deterministic Python matchers link numerical claims to source cells in U.S. Bureau of Labor Statistics tables. The study compares a simple baseline with an attribute-aware matcher and audits failures involving the indicator, reporting period, unit, or evidence required for a calculation.
 
-> **Repository status (2026-11-16 JST):** The Sprint project was submitted on 2026-11-16 JST. The final research PDF, frozen code and data, audit records, saved BLS source HTML, and per-file checksums are available in [reproducibility/](reproducibility/).
+On 44 frozen claims, complete evidence links increased from **10/44 to 35/44**. The audited annotation convention classified **40/44 claims as linkable**. These are in-sample results scored against proposed proof sets.
+
+[Research report (PDF)](reproducibility/report/Apart_Epistemics_Track2_Hashirigaki_Final.pdf) · [Python matchers](reproducibility/experiment/compare_matchers.py) · [Scored predictions](reproducibility/evaluation/Apart_Epistemics_Comparison_Scored_Audit_v1.csv) · [Reproduction guide](#reproducibility-materials)
+
+*Hashirigaki · Independent Researcher · Apart AI × Epistemics Research Sprint 2026, Track 2 — Trust Infrastructure. Submitted November 16, 2026 JST.*
 
 ## Research question
 
@@ -48,7 +50,7 @@ The original evaluated inputs, predictions, and initial annotations were preserv
 
 ## Reproducibility materials
 
-The final reproducibility package, distributed as **`Apart_Epistemics_Track2_Reproducibility_Final.zip`**, is published at [reproducibility/](reproducibility/). Its internal folder structure is preserved:
+The final reproducibility package is checked into [reproducibility/](reproducibility/) as individual files:
 
 | Path | Contents |
 | --- | --- |
@@ -60,7 +62,7 @@ The final reproducibility package, distributed as **`Apart_Epistemics_Track2_Rep
 | [`MANIFEST_SHA256.txt`](reproducibility/MANIFEST_SHA256.txt) | Per-file SHA-256 fingerprints |
 | [`README.md` (archive)](reproducibility/README.md) | Detailed rerun instructions and historical-file notes |
 
-**Re-running:** Extract the archive, copy `experiment/` to a scratch directory, and run `python compare_matchers.py` from within that copied directory. For audited rescoring, run `evaluation/audit_and_rescore.py` in a *separate* scratch directory with copies of `lesson4_matcher_input_frozen.csv`, `lesson4_evidence_normalized_draft.csv`, `gold_main_proposed.csv`, and `matcher_predictions.csv`. Python 3 standard library is sufficient for those scripts. Check generated files against the archive's manifest; do not overwrite the frozen inputs.
+**Re-running:** From a checkout, copy `reproducibility/experiment/` to a scratch directory, and run `python compare_matchers.py` from within that copied directory. For audited rescoring, copy `reproducibility/evaluation/audit_and_rescore.py` into a *separate* scratch directory and run it there with copies of `lesson4_matcher_input_frozen.csv`, `lesson4_evidence_normalized_draft.csv`, `gold_main_proposed.csv`, and `matcher_predictions.csv`. Python 3 standard library is sufficient for those scripts. Compare regenerated predictions with the manifest and compare rescored CSVs with their archived counterparts; do not overwrite the frozen inputs.
 
 The historical filename `lesson4_evidence_normalized_draft.csv` is retained for traceability: despite the word `draft`, **it is the frozen evaluated evidence catalog**. Known extraction and normalization defects are documented; they have not been silently corrected in the evaluated input.
 
